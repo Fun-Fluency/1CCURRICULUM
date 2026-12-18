@@ -279,6 +279,14 @@ table.pair td:first-child{font-weight:800}
 }
 /* lesson list */
 .unit{margin-top:18px}
+.play-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 22px}
+.funcard{display:flex;gap:12px;align-items:center;border-radius:20px;padding:14px 16px;text-decoration:none;color:#fff;min-height:84px;transition:transform .15s}
+.funcard:hover{transform:translateY(-2px)}
+.funcard .fi{font-size:34px;line-height:1;flex:none}
+.funcard b{display:block;font-family:'Baloo 2',sans-serif;font-size:21px;line-height:1.1}
+.funcard small{display:block;font-weight:700;font-size:13px;opacity:.95}
+.funcard.f1{background:var(--pink)}.funcard.f2{background:#1d2b36}.funcard.f3{background:var(--teal);color:#06383a}
+@media (max-width:760px){.play-row{grid-template-columns:1fr}}
 .unit-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .unit-h h2{font-size:24px;font-weight:800}
 .unit-h span{font-size:14px;font-weight:800;color:var(--ink-2)}
@@ -637,6 +645,11 @@ function lessons(){
   view.innerHTML = `
     ${S.offline?'<div class="notice" style="margin-bottom:12px">You are offline. You can keep going; your progress saves when the internet is back.</div>':''}
     <p class="hello">¡Hola${first?', '+esc(first):''}! Pick a lesson.</p>
+    <div class="play-row">
+      <a class="funcard f1" href="games.html"><span class="fi">🎮</span><span><b>Juegos</b><small>Slap, match, pop and duel. Earn Fluency Points!</small></span></a>
+      <a class="funcard f2" href="aventura.html"><span class="fi">🚌</span><span><b>La aventura de Nick</b><small>Ride through the story and win stickers</small></span></a>
+      <a class="funcard f3" href="comic.html"><span class="fi">💬</span><span><b>Mi cómic</b><small>Make your own comic in Spanish</small></span></a>
+    </div>
     ${units.map(u=>{ const ls = u.lecciones.filter(i=>sem[i]); const fin = ls.filter(i=>doneFor(i).size>=5).length;
       return `<section class="unit"><div class="unit-h"><h2>${esc(u.id)}${u.titulo?' · '+esc(u.titulo):''}</h2><span>${fin} of ${ls.length} lessons done</span></div>
       <div class="lessons">${ls.map(i=>{ const L = sem[i], n = doneFor(i).size, isNext = i===nextId, fin = n>=5;

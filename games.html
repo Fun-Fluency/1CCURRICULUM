@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juegos · Fun Fluency 1C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ef4262;--pink-ink:#c41d3d;--pink-soft:#fde9ed;
+  --teal:#00b9be;--teal-ink:#00777b;--teal-soft:#e3f7f7;
+  --yellow:#f8cf19;--yellow-ink:#5a4300;--yellow-soft:#fff7d1;
+  --ink:#1d2b36;--ink-2:#5b6b77;--line:#e6ecef;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#fff;color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3,.baloo{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top .back{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;font-size:28px;font-weight:800;line-height:1;padding-bottom:4px}
+.top img{width:46px;height:46px}
+.top .t{flex:1;min-width:0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-ink)}
+.top h1{font-size:28px;font-weight:800}
+.level{font-size:13px;font-weight:800;background:var(--yellow);color:var(--yellow-ink);padding:4px 12px;border-radius:999px}
+/* home */
+.hero{background:var(--teal);color:#fff;border-radius:28px;padding:26px 28px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden;margin-bottom:20px}
+.hero h2{font-size:40px;font-weight:800}
+.hero h2 span{color:var(--yellow)}
+.hero p{font-size:17px;font-weight:700;opacity:.95;margin-top:6px;max-width:520px}
+.hero .cards{margin-left:auto;display:flex;flex:none}
+.hero .cards img{width:96px;height:96px;border-radius:16px;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);background:#fff}
+.hero .cards img:nth-child(1){transform:rotate(-10deg)}.hero .cards img:nth-child(2){transform:translateY(-10px) rotate(4deg);margin-left:-22px}.hero .cards img:nth-child(3){transform:rotate(12deg);margin-left:-22px}
+.units{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.units .lab{font-weight:800;color:var(--ink-2);margin-right:4px}
+.chip{padding:10px 18px;border-radius:999px;border:2px solid var(--line);font-weight:800;font-size:16px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.game{border-radius:24px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:210px;position:relative;overflow:hidden;transition:transform .15s}
+.game:hover{transform:translateY(-3px)}
+.game .ic{font-size:44px;line-height:1}
+.game h3{font-size:30px;font-weight:800}
+.game p{font-size:15px;font-weight:700;opacity:.9}
+.game .best{margin-top:auto;font-weight:800;font-size:14px;display:flex;gap:2px;align-items:center}
+.g1{background:var(--pink);color:#fff}.g2{background:var(--yellow);color:var(--ink)}.g3{background:var(--teal);color:#fff}.g4{background:var(--ink);color:#fff}
+.star{font-size:20px;opacity:.35}.star.on{opacity:1}
+.g5{background:linear-gradient(135deg,var(--pink) 0 50%,var(--teal) 50% 100%);color:#fff}
+.game .best em{font-style:normal;margin-left:auto;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:99px;font-size:13px}
+.g2 .best em{background:rgba(0,0,0,.08)}
+.lvl{margin-top:14px;background:rgba(255,255,255,.18);border-radius:16px;padding:10px 14px;max-width:460px}
+.lvl-top{display:flex;justify-content:space-between;gap:10px;font-weight:800}.lvl-top b{font-size:18px}
+.lvl-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.35);margin:6px 0 4px;overflow:hidden}.lvl-bar i{display:block;height:100%;background:var(--yellow);border-radius:99px}
+.lvl small{font-weight:700;font-size:13px;opacity:.95}
+.gain{display:inline-block;margin:6px 0 4px;background:var(--yellow);color:var(--yellow-ink);font-weight:800;font-size:20px;padding:6px 16px;border-radius:99px}
+.rec{display:inline-block;margin:6px 6px 8px;background:var(--pink);color:#fff;font-weight:800;font-size:18px;padding:6px 16px;border-radius:99px;animation:slap .6s}
+/* duel */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{border-radius:24px;padding:14px;border:4px solid var(--pink);position:relative;transition:opacity .2s}
+.side.p2{border-color:var(--teal)}
+.side h3{font-size:26px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.side .sc{background:var(--pink);color:#fff;border-radius:99px;padding:2px 16px}.side.p2 .sc{background:var(--teal)}
+.side .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.side.frozen{opacity:.45}
+.side .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:40px;color:#fff;border-radius:20px;text-align:center;padding:10px}
+.side.win .msg{display:flex;background:rgba(0,185,190,.85)}.side.frozen .msg{display:flex;background:rgba(239,66,98,.8);font-size:26px}
+@media (max-width:700px){.duel{grid-template-columns:1fr}.side.p1{transform:rotate(180deg)}}
+.story{display:flex;align-items:center;gap:18px;margin-top:16px;background:var(--ink);color:#fff;border-radius:24px;padding:14px;text-decoration:none}
+.story img{width:150px;height:110px;object-fit:cover;border-radius:16px;flex:none}.story h3{font-size:30px;font-weight:800}.story p{font-weight:700;opacity:.9;font-size:15px}
+.story .go{margin-left:auto;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:99px;padding:12px 22px;flex:none}
+@media (max-width:640px){.story{flex-wrap:wrap}.story img{width:100%;height:140px}.story .go{margin-left:0}}
+.note{margin-top:18px;font-size:14px;color:var(--ink-2);font-weight:600}
+/* shared play */
+.hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{background:var(--teal-soft);color:var(--teal-ink);font-weight:800;border-radius:999px;padding:8px 16px;font-size:16px}
+.pill.p{background:var(--pink-soft);color:var(--pink-ink)}.pill.y{background:var(--yellow-soft);color:var(--yellow-ink)}
+.timer{flex:1;min-width:120px;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--teal);width:100%;transition:width .1s linear}
+.listen{display:flex;align-items:center;gap:14px;width:100%;background:var(--teal-soft);border-radius:20px;padding:14px 18px;margin-bottom:16px;text-align:left}
+.listen .spk{width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.listen b{font-size:20px}.listen span{display:block;font-size:14px;color:var(--ink-2);font-weight:700}
+.listen.pulse .spk{animation:pulse 1s ease-out}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,66,98,.6)}100%{box-shadow:0 0 0 18px rgba(239,66,98,0)}}
+.grid{display:grid;gap:12px}
+.slapgrid{grid-template-columns:repeat(4,1fr);max-width:820px;margin:0 auto}
+.mem{grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto}
+.card{position:relative;border-radius:18px;border:3px solid var(--ink);background:#fff;aspect-ratio:1;overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.card.ok{border-color:var(--teal);box-shadow:0 5px 0 var(--teal);animation:slap .45s}
+.card.bad{border-color:var(--pink);box-shadow:0 5px 0 var(--pink);animation:shake .4s}
+.card.dim{opacity:.35}
+.card .burst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(22px,4vw,40px);color:#fff;background:rgba(0,185,190,.82);text-shadow:0 3px 0 var(--teal-ink)}
+@keyframes slap{0%{transform:scale(1)}30%{transform:scale(.86) rotate(-3deg)}60%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:30px;font-weight:800;font-size:18px;text-align:center;margin-top:14px}
+.fb.ok{color:var(--teal-ink)}.fb.bad{color:var(--pink-ink)}
+/* memory */
+.mem .tile{perspective:800px;aspect-ratio:1;position:relative}
+.mem .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mem .tile.open .in,.mem .tile.done .in{transform:rotateY(180deg)}
+.mem .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.mem .front{background:var(--pink)}
+.mem .front img{width:58%}
+.mem .backf{transform:rotateY(180deg);background:#fff}
+.mem .backf img{width:100%;height:100%;object-fit:cover}
+.mem .word{font-family:'Baloo 2';font-weight:800;font-size:clamp(17px,2.4vw,26px);padding:8px;color:var(--ink)}
+.mem .word small{display:block;font-family:Nunito;font-size:13px;color:var(--ink-2);font-weight:700}
+.mem .tile.done .face{border-color:var(--teal);box-shadow:0 5px 0 var(--teal)}
+.mem .tile.done .backf{background:var(--teal-soft)}
+/* si o no */
+.yn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.yn .pic{border-radius:24px;border:4px solid var(--ink);overflow:hidden;box-shadow:0 7px 0 var(--ink);aspect-ratio:1;max-width:380px;width:100%;margin:0 auto;background:#fff}
+.yn .pic img{width:100%;height:100%;object-fit:cover}
+.yn .phrase{font-family:'Baloo 2';font-weight:800;font-size:clamp(30px,4.5vw,52px);text-align:center;margin-bottom:22px}
+.yn .btns{display:flex;gap:14px}
+.yn .btns button{flex:1;min-height:76px;border-radius:22px;font-family:'Baloo 2';font-weight:800;font-size:30px;color:#fff}
+.yes{background:var(--teal);box-shadow:0 6px 0 var(--teal-ink)}.no{background:var(--pink);box-shadow:0 6px 0 var(--pink-ink)}
+.yn .btns button:active{transform:translateY(4px);box-shadow:none}
+/* catch */
+.sky{position:relative;height:min(62vh,520px);border-radius:26px;background:linear-gradient(#e3f7f7,#fff);border:3px solid var(--line);overflow:hidden}
+.sky .target{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:132px;height:132px;border-radius:22px;border:4px solid var(--ink);overflow:hidden;background:#fff;box-shadow:0 6px 0 var(--ink);z-index:2}
+.sky .target img{width:100%;height:100%;object-fit:cover}
+.bub{position:absolute;bottom:-90px;padding:14px 22px;border-radius:999px;font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,2.4vw,24px);color:#fff;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.18);animation:rise linear forwards}
+.bub.pop{animation:popb .35s forwards!important}
+@keyframes rise{to{transform:translateY(calc(-1 * min(62vh,520px) - 120px))}}
+@keyframes popb{to{transform:scale(1.5);opacity:0}}
+/* results */
+.res{max-width:560px;margin:20px auto;text-align:center;border:3px solid var(--line);border-radius:30px;padding:30px}
+.res .big{font-family:'Baloo 2';font-weight:800;font-size:72px;color:var(--pink);line-height:1}
+.res .stars{font-size:46px;margin:10px 0}
+.res .star{color:#f8b400}
+.res p{font-weight:700;color:var(--ink-2);font-size:18px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:18px;margin-top:14px}
+.cta.teal{background:var(--teal);color:#06383a}.cta.line{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:50;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.lock{max-width:520px;margin:60px auto;text-align:center}
+@media (max-width:640px){
+  .hero{flex-direction:column;align-items:flex-start}.hero .cards{margin-left:0}.hero h2{font-size:32px}
+  .yn{grid-template-columns:1fr}.top h1{font-size:23px}
+  .games{grid-template-columns:1fr 1fr;gap:10px}.game{min-height:170px;padding:14px}.game h3{font-size:23px}.game p{font-size:13px}.game .ic{font-size:32px}
+  .slapgrid{gap:8px}.mem{grid-template-columns:repeat(3,1fr);gap:8px}.card{border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+  .yn .pic{max-width:300px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const IN_UPLOAD2 = new Set(["nick-le-dice-si-gracias", "nick-le-responde-no-mama-no-tengo-pan", "nick-llora-y-llora", "nick-llora-y-llora-otra-vez", "nick-necesita-un-lapiz-en-la-clase-de-arte", "nick-no-esta-feliz-y-llora", "nick-no-llora-en-la-casa", "nick-no-tiene-amigos", "nick-no-tiene-amigos-en-la-clase", "nick-no-tiene-amigos-en-la-escuela", "nick-no-tiene-un-lapiz", "nick-no-tiene-un-lapiz-otra-vez", "nick-regresa-en-la-tarde", "nick-se-sienta-en-la-clase", "nick-se-sienta-solo-en-el-autobus", "nick-se-sienta-solo-en-el-autobus-otra-vez", "nick-se-sienta-y-esta-solo", "nick-tiene-quince-15-anos", "nick-tiene-un-lapiz-y-tiene-una-amiga", "nick-va-a-la-clase-de-arte", "nick-va-a-la-clase-de-arte-historia-y-matematicas", "nick-va-a-la-escuela-en-el-autobus-grande-y-amarillo", "nick-va-a-la-escuela-nueva", "nick-ve-a-monica", "no-hay-pan-en-la-casa", "no-quiere-ir", "no-tengo", "no-tengo-amigos", "no-tiene", "no-tiene-amigos-en-el-autobus-y-no-tiene-amigos-en-la-escuel", "nuevo", "pero-hay-un-problema", "pero-hay-un-problema-en-la-clase", "pero-hay-una-chica-super-bonita-y-simpatica-en-la-escuela", "pero-un-dia-la-mama-y-el-papa-de-nick-le-dicen-vamos-a-una-c", "por-eso", "que-problema", "regresa", "regresa-a-la-casa", "salta-salta", "saluda-a-un-amigo-nuevo", "sandra-le-responde-no-mama-no-tengo-pan", "se-llama", "se-sienta", "sientate-en-el-autobus", "tengo", "tengo-amigos", "tiene-un-esposo-que-se-llama-marco", "tiene-un-lapiz-extra", "un-amigo-de-monica-le-dice-hola-me-llamo-paco-como-te-llamas", "un-dia-nick-va-a-la-clase-de-arte", "va", "y-al-final-nick-tiene-una-amiga-que-se-llama-monica", "y-nick-come-mucho-chocolate", "y-nick-le-dice-mas-o-menos", "yo-tengo-amigos"]);
+const IN_DEC17 = new Set(["el-chico-es-malo-y-grande", "el-chico-malo-se-llama-nacho", "el-chico-malo-se-rie-ja-ja-ja-y-come-el-sandwich-rapido", "hay-un-chico-malo", "nacho-corre-hacia-nick-y-agarra-el-sandwich-de-nick", "nacho-tiene-hambre-y-no-tiene-un-almuerzo", "nacho-tiene-una-idea", "nacho-va-a-la-cafeteria", "nacho-ve-el-sandwich-de-nick", "nick-come-chocolate-porque-no-tiene-un-sandwich", "nick-esta-frustrado", "nick-habla-con-los-amigos-en-la-cafeteria", "nick-le-grita-es-mi-sandwich", "nick-no-come-porque-no-tiene-almuerzo", "nick-no-esta-feliz", "nick-saca-el-sandwich-de-la-mochila", "nick-se-sienta-en-la-cafeteria-con-monica-y-los-amigos-nuevo", "nick-va-a-la-cafeteria-para-comer-el-almuerzo", "nick-ve-el-sandwich-y-piensa-que-delicioso", "pero-hay-un-problema-en-la-escuela"]);
+const IN_DEC18 = new Set(["adios", "adios-a-tus-amigos", "agarra", "agarra-el-sandwich-y-lo-come-rapido", "agarra-un-lapiz", "ahora", "ahora-nick-no-tiene-un-sandwich", "al-final", "aqui", "arte", "atlanta", "busca", "busca-pan-en-la-casa", "busca-un-lapiz", "cafeteria", "camina", "camina-a-la-cafeteria", "camina-a-la-casa-nueva", "camina-a-la-escuela-nueva", "camina-como-una-tortuga", "camina-hacia", "camina-hacia-un-amigo", "carla", "chicago", "come", "come-chocolate", "come-un-sandwich", "como-estas", "como-te-llamas", "con", "corre", "corre-como-nacho", "corre-hacia-la-puerta", "dale-un-lapiz-a-un-amigo", "dibuja-en-la-clase-de-arte", "dice", "dos-lapices", "dos-problemas", "el-almuerzo", "el-chico-se-llama-nacho", "el-chico-se-sienta-solo", "el-chocolate", "el-esposo", "el-gato", "el-hijo", "el-lapiz", "el-lunes", "el-pan", "el-papa", "el-proximo-dia-nick-va-a-la-cafeteria-para-comer", "el-sandwich", "es-bonita-y-popular", "es-bonita-y-simpatica", "es-muy-popular", "es-nuevo-en-la-escuela", "es-un-chico-malo", "es-un-chico-nuevo-en-la-escuela", "es-una-chica-bonita-y-simpatica", "esta-feliz", "esta-frustrado", "esta-frustrado-porque-no-tiene-su-sandwich", "esta-nervioso", "esta-nervioso-porque-no-tiene-muchos-amigos-en-la-escuela", "estoy-feliz", "fluffy", "frustrado", "gracias", "gracias-mama", "grande", "grita", "grita-es-mi-sandwich", "grita-tienes-pan", "habla", "habla-con-tu-familia", "habla-con-un-amigo", "habla-con-un-amigo-nuevo", "hablan", "hambre", "hay-un-chico-que-vive-en-chicago", "hay-un-chico-super-grande-y-malo-en-la-cafeteria", "hay-una-chica-super-bonita-en-la-clase-que-se-llama-monica", "hola-como-te-llamas", "invita", "invita-a-un-amigo-a-tu-mesa", "invita-a-un-chico-a-la-mesa", "la-cafeteria", "la-casa", "la-chica-le-da-un-lapiz", "la-clase-de-arte", "la-clase-de-historia", "la-clase-de-matematicas", "la-esposa", "la-familia", "la-familia-de-nick-se-muda-a-atlanta", "la-hija", "la-mama", "la-mesa", "la-mochila", "la-profesora", "lapiz", "le-da", "le-da-un-lapiz-a-un-chico-en-la-clase-de-arte", "le-dice", "le-responde", "llora-otra-vez", "llora-porque-no-tiene-amigos-en-la-escuela", "los-amigos", "los-dos", "los-dos-hablan-y-son-amigos", "malo", "marco", "mas-o-menos", "me-llamo", "me-llamo-monica", "me-llamo-y-tu-nombre", "mi-sandwich", "miau", "miau-si-tengo-mucho-pan", "mira-a-un-amigo", "mochila", "monica", "monica-camina-hacia-nick-y-habla-con-nick", "monica-invita-a-nick-a-su-mesa", "monica-le-da-el-lapiz-extra", "monica-le-dice-nick-sientate-aqui", "monica-tiene-un-lapiz-extra", "monica-ve-que-nick-no-tiene-lapiz", "monica-ve-que-nick-se-sienta-solo", "mucho", "mucho-gusto", "muestra-dos-lapices", "muestra-quince-con-los-dedos", "nacho", "nacho-corre-hacia-nick-y-agarra-el-sandwich", "nacho-no-tiene-almuerzo", "necesita-un-lapiz-en-la-clase-de-arte", "necesitas", "necesitas-un-lapiz", "nervioso", "nick", "nick-come-chocolate", "nick-dice-adios-a-sus-amigos", "nick-esta-super-feliz-porque-tiene-un-lapiz-y-una-amiga", "nick-habla-con-los-amigos-tambien", "nick-necesita-un-lapiz", "nick-no-esta-feliz-en-la-escuela-nueva", "nick-no-esta-feliz-porque-tiene-muchos-amigos-en-chicago", "nick-no-llora", "nick-no-tiene-amigos-y-necesita-amigos", "nick-sientate-aqui", "nick-tiene-un-papa-que-se-llama-marco-una-mama-que-se-llama-", "nick-tienes-pan", "nick-va-a-la-mesa-de-monica-y-se-sienta-con-los-amigos-de-mo", "nick-va-a-una-escuela-nueva", "no-llora", "no-llores", "no-mama-no-tengo-pan", "no-puede", "no-se-sienta-con-amigos-se-sienta-solo", "nos-vamos-a-mudar", "otra-vez", "paco", "pan", "para-comer", "pero", "pero-hay-otro-problema-en-la-cafeteria", "pero-un-dia-su-mama-y-papa-le-dicen-nos-vamos-a-mudar", "piensa", "piensa-en-una-idea", "popular", "porque", "prepara", "prepara-comida", "prepara-un-sandwich", "que-delicioso", "quince", "quince-anos", "rapido", "riete-ja-ja-ja", "saca", "saca-un-sandwich-de-la-mochila", "salta-otra-vez", "saluda-a-monica", "saluda-a-paco", "sandra", "se-muda", "se-rie", "se-rie-porque-es-malo", "se-sienta-solo-en-la-cafeteria-y-come-un-sandwich", "si", "si-gracias", "sientate", "sientate-aqui", "sientate-con-tus-amigos", "sientate-en-la-clase", "simpatica", "solo", "son-amigos", "su-mesa", "super-bonita", "sus-amigos", "tambien", "tambien-tiene-un-gato-que-se-llama-fluffy-una-tortuga-y-un-p", "tiene", "tiene-hambre", "tiene-muchos-amigos-en-la-cafeteria", "tiene-un-amigo-nuevo", "tiene-una-casa-nueva", "un-chico-malo", "un-dia", "un-lapiz", "un-lapiz-extra", "un-perro", "un-perro-grande", "un-problema", "una-amiga", "una-casa-nueva", "una-hermana", "una-idea", "una-tortuga", "vamos-a", "ve", "ve-a-nick", "vive"]);
+const IN_JUEGOS = new Set(["hay-una-chica", "el-chico-se-llama-bob", "el-chico-va-al-restaurante", "el-chico-tiene-amigos", "el-chico-llora-en-la-escuela", "el-chico-llora-en-la-casa", "nick-no-quiere-ir-a-la-casa", "nick-no-quiere-ir-a-la-escuela", "el-chico-va-a-la-escuela-en-un-carro", "nick-va-a-la-escuela-en-autobus", "el-chico-va-a-la-clase-de-arte", "nick-tiene-tres-3-problemas", "nick-tiene-dos-2-lapices", "el-chico-llora-porque-no-tiene-amigos-y-no-tiene-un-lapiz", "la-mama-de-nick-le-da-fruta", "nick-come-pizza-en-la-casa", "nick-come-chocolate-en-la-casa", "nick-no-tiene-un-lapiz-en-la-clase", "nick-necesita-un-lapiz-para-la-clase-de-arte", "hay-una-chica-bonita-en-la-clase-de-ciencias", "la-chica-es-fea", "la-chica-no-tiene-un-lapiz-extra", "la-chica-si-tiene-un-lapiz-extra", "la-chica-le-da-una-hamburguesa-a-nick", "nick-esta-feliz-porque-tiene-un-lapiz", "nick-vive-en-una-casa-nueva", "nick-tiene-muchos-amigos-en-la-escuela", "nick-tiene-muchos-lapices", "monica-es-una-chica-bonita", "monica-es-fea", "monica-le-da-chocolate-a-nick", "monica-le-da-un-lapiz-a-nick", "al-final-nick-tiene-una-amiga", "el-esposo-se-llama-nick", "la-familia-tiene-un-gato-que-se-llama-fluffy", "la-familia-tiene-un-perro-pequeno", "el-lunes-la-mama-prepara-pizza", "nick-tiene-mucho-pan", "sandra-no-tiene-pan", "fluffy-le-da-pan-a-la-mama", "la-mama-esta-frustrada-al-final", "nick-va-a-la-escuela-en-el-autobus", "nick-va-a-la-clase-de-historia", "nick-esta-nervioso-en-la-cafeteria", "nick-come-pizza", "monica-no-es-popular", "el-amigo-de-monica-se-llama-paco", "nick-esta-triste-al-final", "nacho-es-un-chico-bueno", "nacho-es-un-chico-grande", "nacho-es-un-chico-malo", "nacho-agarra-el-sandwich-de-paco", "nacho-ve-el-chocolate-de-nick", "nacho-agarra-el-sandwich-de-nick", "nick-se-rie", "nacho-se-rie", "nick-vive-en-chicago-al-principio", "nick-tiene-una-hermana-que-se-llama-monica", "la-familia-tiene-un-gato-una-tortuga-y-un-perro", "nick-esta-feliz-porque-se-muda", "la-familia-se-muda-a-atlanta", "nick-llora-en-la-clase-de-arte", "nacho-le-da-un-sandwich-a-nick", "al-final-nick-come-chocolate", "es-amarillo", "va-a", "el-carro-es-rapido", "la-manzana-es-fea", "es-grande", "el-perro", "come-fruta", "el-chico-llora", "tengo-papel"]);
+
+function clipDirs(n){ const d = IN_JUEGOS.has(n) ? 'Juegos/audio/' : IN_DEC18.has(n) ? '' : IN_DEC17.has(n) ? '1C GitHub upload - Dec 17/' : IN_UPLOAD2.has(n) ? 'Upload 2/' : ''; return d ? [d, ''] : ['']; }
+</script>
+<script>
+/* ---------- words from the 1C slap cards ---------- */
+const UNITS = {
+  1: {name:'Unidad 1', title:'Nick, el chico nuevo', words:[
+    ['agarra','Agarra','He/she grabs'],['es-amarillo','Es amarillo','It’s yellow'],['va-a','Va a','He/she goes to'],
+    ['el-carro-es-rapido','El carro es rápido','The car is fast'],['hay-un-chico','Hay un chico','There’s a boy'],
+    ['hay-una-chica','Hay una chica','There’s a girl'],['el-proximo-dia','El próximo día','The next day'],
+    ['los-amigos','Los amigos','The friends'],['la-manzana-es-fea','La manzana es fea','The apple is ugly'],
+    ['llora','Llora','He/she cries'],['come','Come','He/she eats'],['es-grande','Es grande','It’s big'],
+    ['la-casa','La casa','The house'],['regresa','Regresa','He/she returns'],['es-simpatica','Es simpática','She’s nice'],
+    ['el-lapiz','El lápiz','The pencil']]},
+  2: {name:'Unidad 2', title:'La familia y la cafetería', words:[
+    ['habla','Habla','He/she talks'],['busca','Busca','He/she looks for'],['el-almuerzo','El almuerzo','The lunch'],
+    ['la-hija','La hija','The daughter'],['el-hijo','El hijo','The son'],['el-pan','El pan','The bread'],
+    ['el-esposo','El esposo','The husband'],['la-esposa','La esposa','The wife'],['prepara-comida','Prepara comida','He/she prepares food'],
+    ['el-perro','El perro','The dog'],['come-fruta','Come fruta','He/she eats fruit'],['agarra-2','Agarra','He/she grabs'],
+    ['regresa-2','Regresa','He/she comes back'],['el-chico-llora','El chico llora','The boy cries'],
+    ['tengo-papel','Tengo papel','I have paper'],['le-da','Le da','He/she gives']]}
+};
+const IMG_DIR = 'Juegos/';            // slap-card pictures
+const AUDIO_BASE = window.AUDIO_BASE ?? '';
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (a,n) => shuffle(a).slice(0,n);
+const pic = k => IMG_DIR + k + '.jpg';
+const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+let unit = store.get('ff1c-games-unit','1');
+const pool = () => unit==='all' ? [...UNITS[1].words, ...UNITS[2].words] : UNITS[unit].words;
+const W = w => ({key:w[0], es:w[1], en:w[2]});
+
+/* audio: recorded clip first, device voice as a fallback */
+let voice=null, cur=null;
+function pickVoice(){ const vs=speechSynthesis.getVoices(); voice = vs.find(v=>/es[-_](MX|US)/i.test(v.lang)) || vs.find(v=>/^es/i.test(v.lang)) || null; }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function tts(text){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='es-MX'; if(voice) u.voice=voice; u.rate=.85; speechSynthesis.speak(u); }
+const clipName = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+function say(w){
+  try{ if(cur){cur.pause();} speechSynthesis && speechSynthesis.cancel(); }catch(e){}
+  const n = clipName(w.es), dirs = clipDirs(n); let k = 0;
+  const tryNext = () => { if(k >= dirs.length){ tts(w.es); return; } const a = new Audio(AUDIO_BASE + encodeURI(dirs[k++] + n + '.mp3')); cur = a; let failed=false;
+    const f = () => { if(failed || cur!==a) return; failed=true; tryNext(); }; a.onerror = f; const p = a.play(); if(p && p.catch) p.catch(f); };
+  tryNext();
+}
+/* tiny sound effects */
+let actx=null;
+function beep(ok){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(), g=actx.createGain();
+  o.type = ok?'triangle':'square'; const t=actx.currentTime; o.frequency.setValueAtTime(ok?660:200,t); if(ok) o.frequency.setValueAtTime(990,t+.09);
+  g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+(ok?.28:.22)); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.3); }catch(e){} }
+function confetti(){ const cs=['#ef4262','#00b9be','#f8cf19']; for(let i=0;i<70;i++){ const d=document.createElement('i'); d.className='confetti';
+  d.style.left=Math.random()*100+'vw'; d.style.background=cs[i%3]; d.style.animationDuration=(1.8+Math.random()*1.6)+'s'; d.style.animationDelay=Math.random()*.5+'s';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),4200); } }
+const starsFor = pct => pct>=.9?3:pct>=.6?2:pct>0?1:0;
+const starRow = n => [1,2,3].map(i=>`<span class="star ${i<=n?'on':''}">★</span>`).join('');
+let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms)); const clearAll=()=>{ timers.forEach(clearTimeout); timers=[]; cancelAnimationFrame(raf); document.querySelectorAll('.confetti').forEach(c=>c.remove()); try{ cur && cur.pause(); }catch(e){} };
+let raf=0;
+
+function topbar(eyebrow, title, back){
+  return `<div class="top"><button class="back" id="back" aria-label="Back">‹</button>
+    <img src="${IMG_DIR}logo.png" alt="Fun Fluency"><div class="t"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1></div><span class="level">1C</span></div>`;
+}
+function bindBack(f){ $('#back').onclick = f; }
+
+/* ---------- home ---------- */
+const GAMES = {
+  slap:{n:'¡Slap!', ic:'✋', c:'g1', d:'Listen and slap the right picture. Be fast!'},
+  memoria:{n:'Memoria', ic:'🧠', c:'g2', d:'Flip the cards and match each picture to its word.'},
+  sino:{n:'¿Sí o no?', ic:'⚡', c:'g3', d:'Does the word match the picture? 60 seconds!'},
+  atrapa:{n:'Atrapa', ic:'🎈', c:'g4', d:'Pop the balloon with the word for the picture.'},
+  duelo:{n:'Slap Duel', ic:'⚔️', c:'g5', d:'2 players, 1 screen. Who slaps first wins!'}
+};
+const LEVELS = [{at:0,name:'Principiante',icon:'🌱'},{at:400,name:'Explorador',icon:'🧭'},{at:1200,name:'Aventurero',icon:'🚀'},{at:2500,name:'Campeón',icon:'🏆'},{at:5000,name:'¡Fluent!',icon:'⭐'}];
+function level(fp){ let i=0; while(i+1<LEVELS.length && fp>=LEVELS[i+1].at) i++; const cur=LEVELS[i], next=LEVELS[i+1]; return {cur,next,pct: next? Math.round((fp-cur.at)/(next.at-cur.at)*100):100}; }
+function home(){
+  clearAll();
+  const best = store.get('ff1c-games-best',{});
+  const sample = pick(pool(),3); const fp = store.get('ff1c-games-fp',0); const L = level(fp); const rec = store.get('ff1c-games-rec',{});
+  app.innerHTML = topbar('Spanish 1C · Practice', 'Juegos') + `
+  <div class="hero"><div><h2>Have <span>fun</span>, get <span>fluent!</span></h2><p>Every game earns Fluency Points. Beat your best score, level up, and challenge a friend to a Slap Duel. ¡A jugar!</p>
+    <div class="lvl"><div class="lvl-top"><b>${L.cur.icon} ${L.cur.name}</b><span>${fp} Fluency Points</span></div><div class="lvl-bar"><i style="width:${L.pct}%"></i></div><small>${L.next?`${L.next.at-fp} points to ${L.next.icon} ${L.next.name}`:'You reached the top level. ¡Eres fluent!'}</small></div></div>
+    <div class="cards">${sample.map(w=>`<img src="${pic(w[0])}" alt="">`).join('')}</div></div>
+  <div class="units"><span class="lab">Words from:</span>
+    ${[['1','Unidad 1'],['2','Unidad 2'],['all','Unidad 1 + 2']].map(([v,l])=>`<button class="chip" data-u="${v}" aria-pressed="${unit===v}">${l}</button>`).join('')}</div>
+  <div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="game ${g.c}" data-g="${k}">
+    <span class="ic">${g.ic}</span><h3>${g.n}</h3><p>${g.d}</p><span class="best">${starRow(best[k+unit]||0)}${rec[k+unit]!=null?`<em>Best: ${k==='memoria'?(-rec[k+unit])+' moves':k==='slap'?rec[k+unit]+' pts':rec[k+unit]}</em>`:''}</span></button>`).join('')}</div>
+  <a class="story" href="aventura.html"><img src="${IMG_DIR}story.jpg" alt=""><div><span class="eyebrow" style="color:var(--yellow)">New · Story game</span><h3>La aventura de Nick</h3><p>Ride the bus through Nick's story. Finish a mission at every stop to win stickers and stars.</p></div><span class="go">Play ›</span></a>
+  <a class="story" href="comic.html" style="background:var(--teal);color:#06383a"><img src="Comic/bg/cafeteria.jpg" alt=""><div><span class="eyebrow" style="color:#06383a">New · Create</span><h3>Mi cómic</h3><p>Make your own comic with Nick, Mónica and Nacho. Add speech bubbles in Spanish and hear them read aloud.</p></div><span class="go">Create ›</span></a>
+  <p class="note">Tip: turn the sound on. Every game uses the words you learned in the lessons.</p>`;
+  bindBack(()=>{ location.href = window.BACK_URL || './'; });
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ unit=b.dataset.u; store.set('ff1c-games-unit',unit); home(); });
+  app.querySelectorAll('.game').forEach(b=>b.onclick=()=>({slap,memoria,sino,atrapa,duelo})[b.dataset.g]());
+}
+function results(game, score, max, extra, forceStars, points, recVal){
+  clearAll();
+  const pct = max? score/max : 0, n = forceStars ?? starsFor(pct);
+  const best = store.get('ff1c-games-best',{}); if(n > (best[game+unit]||0)){ best[game+unit]=n; store.set('ff1c-games-best',best); }
+  const gained = points ?? score*20; const before = store.get('ff1c-games-fp',0); const after = before + gained; store.set('ff1c-games-fp', after);
+  const lvUp = level(after).cur.name !== level(before).cur.name;
+  const rv = recVal ?? score; const recs = store.get('ff1c-games-rec',{}); const isRec = recs[game+unit]==null || rv > recs[game+unit]; if(isRec){ recs[game+unit]=rv; store.set('ff1c-games-rec',recs); }
+  app.innerHTML = topbar('Juegos', GAMES[game].n) + `<div class="res">
+    <div class="big">${game==='memoria'?'¡'+max+' parejas!':score+'/'+max}</div><div class="stars">${starRow(n)}</div>
+    <div class="gain">+${gained} Fluency Points</div>${isRec?'<div class="rec">🏅 New record!</div>':`<p style="margin-top:4px">Your best: ${game==='memoria'?(-recs[game+unit])+' moves':recs[game+unit]}. Can you beat it?</p>`}${lvUp?`<div class="rec" style="background:var(--teal);color:#fff">Level up! ${level(after).cur.icon} ${level(after).cur.name}</div>`:''}
+    <p>${n===3?'¡Excelente! You’re a star.':n===2?'¡Muy bien! Almost perfect.':'¡Buen trabajo! Play again to get more stars.'}</p>${extra?`<p style="margin-top:6px">${extra}</p>`:''}
+    <button class="cta" id="again">Play again</button><button class="cta teal" id="other">Pick another game</button></div>`;
+  if(n>=2 || isRec || lvUp) confetti();
+  bindBack(home); $('#again').onclick=()=>({slap,memoria,sino,atrapa,duelo})[game](); $('#other').onclick=home;
+}
+
+/* ---------- 1. Slap ---------- */
+function slap(){
+  clearAll();
+  const ROUNDS=10, TIME=6000; let r=0, score=0, pts=0;
+  const all = pool().map(W);
+  function round(){
+    if(r>=ROUNDS) return results('slap', score, ROUNDS, '', undefined, pts, pts);
+    const cards = pick(all, all.length>=8?8:all.length); const ans = cards[Math.random()*cards.length|0];
+    app.innerHTML = topbar('Juegos · Round '+(r+1)+' of '+ROUNDS, '¡Slap!') + `
+      <div class="hud"><span class="pill p">✋ ${score}</span><span class="pill y">⭐ ${pts} pts</span><div class="timer"><i id="tb"></i></div></div>
+      <button class="listen" id="lis"><span class="spk">🔊</span><span><b>Listen and slap!</b><span>Tap here to hear it again</span></span></button>
+      <div class="grid slapgrid">${cards.map((w,i)=>`<button class="card" data-i="${i}" aria-label="picture ${i+1}"><img src="${pic(w.key)}" alt=""></button>`).join('')}</div>
+      <div class="fb" id="fb"></div>`;
+    bindBack(home);
+    const lis=$('#lis'); lis.onclick=()=>{ say(ans); lis.classList.remove('pulse'); void lis.offsetWidth; lis.classList.add('pulse'); };
+    later(()=>lis.click(), 350);
+    const t0=performance.now(); let over=false;
+    const tick=()=>{ const left=Math.max(0,1-(performance.now()-t0)/TIME); $('#tb') && ($('#tb').style.width=left*100+'%'); if(left<=0 && !over){ finish(null); } else if(!over) raf=requestAnimationFrame(tick); };
+    raf=requestAnimationFrame(tick);
+    function finish(btn){
+      over=true; cancelAnimationFrame(raf);
+      const right = app.querySelector(`.card[data-i="${cards.indexOf(ans)}"]`);
+      if(btn===right){ score++; const bonus=Math.round(50+50*Math.max(0,1-(performance.now()-t0)/TIME)); pts+=bonus; beep(true);
+        right.classList.add('ok'); right.insertAdjacentHTML('beforeend','<span class="burst">¡SLAP!</span>');
+        $('#fb').className='fb ok'; $('#fb').textContent=`¡Sí! ${ans.es} = ${ans.en}  (+${bonus})`; }
+      else{ beep(false); if(btn) btn.classList.add('bad'); right.classList.add('ok');
+        app.querySelectorAll('.card').forEach(c=>{ if(c!==right && c!==btn) c.classList.add('dim'); });
+        $('#fb').className='fb bad'; $('#fb').textContent = (btn?'Oops! ':'Time’s up! ') + `It was “${ans.es}” (${ans.en}).`; }
+      app.querySelectorAll('.card').forEach(c=>c.disabled=true);
+      r++; later(round, btn===right?1300:2300);
+    }
+    app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{ if(!over) finish(b); });
+  }
+  round();
+}
+
+/* ---------- 2. Memoria ---------- */
+function memoria(){
+  clearAll();
+  const PAIRS=6; const ws = pick(pool(),PAIRS).map(W);
+  const tiles = shuffle(ws.flatMap(w=>[{w,t:'pic'},{w,t:'word'}]));
+  let open=[], found=0, moves=0, busy=false; const t0=Date.now();
+  app.innerHTML = topbar('Juegos · Match '+PAIRS+' pairs', 'Memoria') + `
+    <div class="hud"><span class="pill">🧠 <span id="pf">0</span> / ${PAIRS} pairs</span><span class="pill y">Moves: <span id="mv">0</span></span></div>
+    <div class="grid mem">${tiles.map((x,i)=>`
+      <button class="tile" data-i="${i}" aria-label="card ${i+1}"><span class="in">
+        <span class="face front"><img src="${IMG_DIR}logo.png" alt=""></span>
+        <span class="face backf">${x.t==='pic'?`<img src="${pic(x.w.key)}" alt="">`:`<span class="word">${x.w.es}<small>${x.w.en}</small></span>`}</span>
+      </span></button>`).join('')}</div><div class="fb" id="fb">Find each picture and its Spanish word.</div>`;
+  bindBack(home);
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; if(busy || b.classList.contains('open') || b.classList.contains('done')) return;
+    b.classList.add('open'); open.push(i); if(tiles[i].t==='word') say(tiles[i].w);
+    if(open.length===2){
+      moves++; $('#mv').textContent=moves; const [a,c]=open; busy=true;
+      if(tiles[a].w===tiles[c].w){ later(()=>{ [a,c].forEach(k=>{ const el=app.querySelector(`.tile[data-i="${k}"]`); el.classList.remove('open'); el.classList.add('done'); });
+          found++; $('#pf').textContent=found; beep(true); say(tiles[a].w); $('#fb').className='fb ok'; $('#fb').textContent=`¡Pareja! ${tiles[a].w.es} = ${tiles[a].w.en}`;
+          open=[]; busy=false; if(found===PAIRS){ const secs=Math.round((Date.now()-t0)/1000); later(()=>results('memoria', PAIRS, PAIRS, `${moves} moves · ${secs} seconds`, moves<=PAIRS+4?3:moves<=PAIRS+9?2:1, Math.max(60, 300 - (moves-PAIRS)*20), -moves), 900); } }, 450); }
+      else later(()=>{ [a,c].forEach(k=>app.querySelector(`.tile[data-i="${k}"]`).classList.remove('open')); open=[]; busy=false; beep(false); }, 1000);
+    }
+  });
+}
+
+/* ---------- 3. Sí o no ---------- */
+function sino(){
+  clearAll();
+  const TIME=60000; const all=pool().map(W); let score=0, total=0; const t0=performance.now(); let over=false;
+  app.innerHTML = topbar('Juegos · 60 seconds', '¿Sí o no?') + `
+    <div class="hud"><span class="pill">✔ <span id="sc">0</span></span><span class="pill p" id="sec">60 s</span><div class="timer"><i id="tb"></i></div></div>
+    <div class="yn"><div class="pic" id="pic"></div><div><div class="phrase" id="ph"></div>
+    <div class="btns"><button class="yes" id="yes">✓ Sí</button><button class="no" id="no">✗ No</button></div><div class="fb" id="fb"></div></div></div>`;
+  bindBack(home);
+  let cur=null, match=false;
+  function next(){ const p=all[Math.random()*all.length|0]; match=Math.random()<.5; let w=p;
+    if(!match){ const others=all.filter(x=>x.es!==p.es); w=others[Math.random()*others.length|0]; }
+    cur={p,w}; $('#pic').innerHTML=`<img src="${pic(p.key)}" alt="">`; $('#ph').textContent=w.es; say(w); }
+  function answer(yes){ if(over) return; total++; const ok = yes===match; if(ok){score++; beep(true);} else beep(false);
+    $('#sc').textContent=score; $('#fb').className='fb '+(ok?'ok':'bad'); $('#fb').textContent = ok ? '¡Correcto!' : `No: the picture is “${cur.p.es}”.`; next(); }
+  $('#yes').onclick=()=>answer(true); $('#no').onclick=()=>answer(false);
+  const tick=()=>{ const left=Math.max(0,1-(performance.now()-t0)/TIME); $('#tb').style.width=left*100+'%'; $('#sec').textContent=Math.ceil(left*60)+' s';
+    if(left<=0){ over=true; results('sino', score, Math.max(total,10), `${total} answers in 60 seconds`, undefined, score*20, score); } else raf=requestAnimationFrame(tick); };
+  next(); raf=requestAnimationFrame(tick);
+}
+
+/* ---------- 4. Atrapa ---------- */
+function atrapa(){
+  clearAll();
+  const ROUNDS=10; const all=pool().map(W); let r=0, score=0;
+  app.innerHTML = topbar('Juegos · Pop the right balloon', 'Atrapa') + `
+    <div class="hud"><span class="pill">🎈 <span id="sc">0</span> / ${ROUNDS}</span><span class="pill y" id="rd">Round 1</span></div>
+    <div class="sky" id="sky"></div><div class="fb" id="fb">Look at the picture. Pop the balloon with its word!</div>`;
+  bindBack(home);
+  const sky=$('#sky'); const cols=['#ef4262','#00b9be','#f8cf19'];
+  function round(){
+    if(r>=ROUNDS) return results('atrapa', score, ROUNDS, '', undefined, score*30, score);
+    $('#rd').textContent='Round '+(r+1); sky.innerHTML='';
+    const ans=all[Math.random()*all.length|0]; const opts=shuffle([ans, ...pick(all.filter(x=>x.es!==ans.es),2)]);
+    sky.insertAdjacentHTML('beforeend',`<div class="target"><img src="${pic(ans.key)}" alt=""></div>`);
+    let done=false; const dur=7000;
+    opts.forEach((w,i)=>{ const b=document.createElement('button'); b.className='bub'; b.textContent=w.es;
+      b.style.left = (8 + i*31 + Math.random()*6)+'%'; b.style.background=cols[i%3]; if(cols[i%3]==='#f8cf19') b.style.color='#1d2b36';
+      b.style.animationDuration=(dur + i*500 + Math.random()*700)+'ms'; b.style.animationDelay=(i*250)+'ms';
+      b.onclick=()=>{ if(done) return; done=true; const ok=w===ans; b.classList.add('pop'); say(ans);
+        if(ok){ score++; beep(true); $('#sc').textContent=score; $('#fb').className='fb ok'; $('#fb').textContent=`¡Pop! ${ans.es} = ${ans.en}`; }
+        else { beep(false); $('#fb').className='fb bad'; $('#fb').textContent=`Not that one. The picture is “${ans.es}”.`; }
+        r++; later(round, 1300); };
+      b.addEventListener('animationend', e=>{ if(e.animationName==='rise' && !done && w===ans){ done=true; beep(false); say(ans);
+        $('#fb').className='fb bad'; $('#fb').textContent=`It flew away! It was “${ans.es}”.`; r++; later(round, 1600); } });
+      sky.appendChild(b); });
+  }
+  round();
+}
+
+/* ---------- 5. Slap Duel (2 players, one screen) ---------- */
+function duelo(){
+  clearAll();
+  const ROUNDS=7; let r=0; const sc=[0,0]; const all=pool().map(W);
+  app.innerHTML = topbar('Juegos · First to slap wins the round', 'Slap Duel') + `
+    <button class="listen" id="lis"><span class="spk">🔊</span><span><b id="lt">Get ready…</b><span>Both players listen. Slap the picture on YOUR side first!</span></span></button>
+    <div class="duel">${[1,2].map(p=>`<div class="side p${p}" id="s${p}"><h3><span>Player ${p}</span><span class="sc" id="c${p}">0</span></h3><div class="grid" id="g${p}"></div><div class="msg" id="m${p}"></div></div>`).join('')}</div>
+    <div class="fb" id="fb">Round 1 of ${ROUNDS}. On a phone or tablet, sit face to face!</div>`;
+  bindBack(home);
+  let ans=null, open=false;
+  function round(){
+    if(r>=ROUNDS){ const w = sc[0]===sc[1] ? 0 : sc[0]>sc[1]?1:2; return duelEnd(w); }
+    const cards = pick(all, Math.min(6, all.length)); ans = cards[Math.random()*cards.length|0]; open=false;
+    [1,2].forEach(p=>{ const side=$('#s'+p); side.classList.remove('win','frozen'); side.dataset.frozen='';
+      $('#g'+p).innerHTML = shuffle(cards).map(w=>`<button class="card" data-k="${w.key}"><img src="${pic(w.key)}" alt=""></button>`).join(''); });
+    $('#lt').textContent='3… 2… 1…'; $('#fb').className='fb'; $('#fb').textContent=`Round ${r+1} of ${ROUNDS}`;
+    later(()=>{ open=true; $('#lt').textContent='¡Slap! Tap here to hear it again'; say(ans); }, 1600);
+  }
+  $('#lis').onclick=()=>{ if(open) say(ans); };
+  [1,2].forEach(p=>{ $('#g'+p).addEventListener('pointerdown', e=>{
+    const b=e.target.closest('.card'); if(!b || !open) return; const side=$('#s'+p); if(side.dataset.frozen) return;
+    if(b.dataset.k===ans.key){ open=false; sc[p-1]++; $('#c'+p).textContent=sc[p-1]; beep(true); b.classList.add('ok');
+      side.classList.add('win'); $('#m'+p).textContent='¡SLAP! +1';
+      $('#fb').className='fb ok'; $('#fb').textContent=`Player ${p} wins the round! ${ans.es} = ${ans.en}`; r++; later(round, 1800); }
+    else { beep(false); b.classList.add('bad'); side.dataset.frozen='1'; side.classList.add('frozen'); $('#m'+p).textContent='Oops! Wait 2 seconds';
+      later(()=>{ side.dataset.frozen=''; side.classList.remove('frozen'); }, 2000); }
+  }); });
+  function duelEnd(w){
+    clearAll(); const fp=store.get('ff1c-games-fp',0); store.set('ff1c-games-fp', fp + (sc[0]+sc[1])*25);
+    app.innerHTML = topbar('Juegos', 'Slap Duel') + `<div class="res">
+      <div class="big" style="color:${w===2?'var(--teal)':'var(--pink)'}">${w? 'Player '+w+' wins!' : '¡Empate!'}</div>
+      <p style="font-size:26px;font-weight:800;color:var(--ink);margin:10px 0">${sc[0]} – ${sc[1]}</p>
+      <div class="gain">+${(sc[0]+sc[1])*25} Fluency Points</div>
+      <p>${w? '¡Felicidades! Rematch?' : 'A tie! Play again to break it.'}</p>
+      <button class="cta" id="again">Rematch</button><button class="cta teal" id="other">Pick another game</button></div>`;
+    confetti(); bindBack(home); $('#again').onclick=duelo; $('#other').onclick=home;
+  }
+  round();
+}
+
+/* ---------- start: students must be signed in to the 1C app ---------- */
+function signedIn(){ try{ return !!localStorage.getItem('ff1c-token') || window.DEMO; }catch(e){ return !!window.DEMO; } }
+if(signedIn()) home();
+else app.innerHTML = `<div class="lock"><img src="${IMG_DIR}logo.png" style="width:120px"><h1 style="font-size:34px;margin:14px 0 8px">Sign in first</h1>
+  <p style="font-weight:700;color:var(--ink-2)">Open the 1C app and sign in with your email and code, then come back to Juegos.</p>
+  <a class="cta" href="./" style="text-decoration:none">Go to the 1C app</a></div>`;
+</script>
+</body></html>
