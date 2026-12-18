@@ -243,7 +243,7 @@ function home(){
   <div class="games">${Object.entries(GAMES).map(([k,g])=>`<button class="game ${g.c}" data-g="${k}">
     <span class="ic">${g.ic}</span><h3>${g.n}</h3><p>${g.d}</p><span class="best">${starRow(best[k+unit]||0)}${rec[k+unit]!=null?`<em>Best: ${k==='memoria'?(-rec[k+unit])+' moves':k==='slap'?rec[k+unit]+' pts':rec[k+unit]}</em>`:''}</span></button>`).join('')}</div>
   <a class="story" href="aventura.html"><img src="${IMG_DIR}story.jpg" alt=""><div><span class="eyebrow" style="color:var(--yellow)">New · Story game</span><h3>La aventura de Nick</h3><p>Ride the bus through Nick's story. Finish a mission at every stop to win stickers and stars.</p></div><span class="go">Play ›</span></a>
-  <a class="story" href="comic.html" style="background:var(--teal);color:#06383a"><img src="Comic/bg/cafeteria.jpg" alt=""><div><span class="eyebrow" style="color:#06383a">New · Create</span><h3>Mi cómic</h3><p>Make your own comic with Nick, Mónica and Nacho. Add speech bubbles in Spanish and hear them read aloud.</p></div><span class="go">Create ›</span></a>
+  <a class="story" href="comic.html" style="background:var(--teal);color:#06383a"><img src="Comic/bg/cafeteria.jpg" alt=""><div><span class="eyebrow" style="color:#06383a">New · Create</span><h3>Mi cómic</h3><p>Draw your own comic with Nick, Mónica and Nacho. Add speech bubbles in Spanish and record your own voice.</p></div><span class="go">Create ›</span></a>
   <p class="note">Tip: turn the sound on. Every game uses the words you learned in the lessons.</p>`;
   bindBack(()=>{ location.href = window.BACK_URL || './'; });
   app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ unit=b.dataset.u; store.set('ff1c-games-unit',unit); home(); });
