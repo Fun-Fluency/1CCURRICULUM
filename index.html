@@ -449,7 +449,7 @@ function say(text, onend){
   const done = ()=>{ if(finished || id!==playId) return; finished = true; onend && onend(); };
   const name = clipName(text);
   if(!name || missingClips.has(name)){ deviceVoice(text, done); return; }
-  const dir = IN_DEC18.has(name) ? 'audio-dec18/' : IN_DEC17.has(name) ? '1C GitHub upload - Dec 17/' : IN_UPLOAD2.has(name) ? 'Upload 2/' : AUDIO_DIR;
+  const dir = IN_DEC18.has(name) ? AUDIO_DIR : IN_DEC17.has(name) ? '1C GitHub upload - Dec 17/' : IN_UPLOAD2.has(name) ? 'Upload 2/' : AUDIO_DIR;
   const a = new Audio(encodeURI(dir + name + '.mp3'));
   clip = a; a.preservesPitch = true; a.playbackRate = slow ? 0.75 : 1;
   let fellBack = false;
