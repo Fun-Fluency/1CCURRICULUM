@@ -219,7 +219,9 @@ table.pair td:first-child{font-weight:800}
 .opt{border:2px solid var(--line);background:var(--white);border-radius:16px;padding:12px 16px;text-align:left;font-weight:800;font-size:17px;min-height:52px}
 .opt.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
-.listen{display:flex;align-items:center;gap:12px;background:var(--teal-soft);border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:800}
+.listen{display:flex;align-items:center;gap:12px;background:var(--teal-soft);border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:800;width:100%;border:2px solid transparent;text-align:left;color:var(--ink);font-size:17px;cursor:pointer}
+.listen:hover{border-color:var(--teal)}
+.listen .speak{pointer-events:none}
 .score{text-align:center;padding:20px 10px}
 .score b{font-family:var(--display);font-size:64px;line-height:1;display:block;color:var(--pink-ink)}
 
@@ -445,12 +447,12 @@ function say(text, onend){
   const done = ()=>{ if(finished || id!==playId) return; finished = true; onend && onend(); };
   const name = clipName(text);
   if(!name || missingClips.has(name)){ deviceVoice(text, done); return; }
-  const a = new Audio((IN_UPLOAD2.has(name) ? 'Upload 2/' : AUDIO_DIR) + name + '.mp3');
+  const a = new Audio(encodeURI((IN_UPLOAD2.has(name) ? 'Upload 2/' : AUDIO_DIR) + name + '.mp3'));
   clip = a; a.preservesPitch = true; a.playbackRate = slow ? 0.75 : 1;
   let fellBack = false;
   const fallback = ()=>{ if(fellBack || finished || id!==playId) return; fellBack = true; missingClips.add(name); clip = null; deviceVoice(text, done); };
   a.onended = done; a.onerror = fallback;
-  const p = a.play(); if(p && p.catch) p.catch(err=>{ if(err && err.name==='NotAllowedError'){ done(); } else fallback(); });
+  const p = a.play(); if(p && p.catch) p.catch(()=>{ fallback(); });
 }
 function stopAudio(){ playId++; if(clip){ clip.pause(); clip = null; } if(synth) synth.cancel(); }
 
@@ -688,7 +690,7 @@ function palabras(){
     <div class="words">
       ${C.palabras.map(w=>`
         <div class="word">
-          ${pic(w.img)?`<div class="pic"><img src="${pic(w.img)}" alt="${esc(w.en)}" loading="lazy"></div>`:`<div class="pic txt" lang="es" aria-hidden="true">${w.es==='por eso'?'¿Por qué?':esc(w.es)}</div>`}
+          ${pic(w.img)?`<div class="pic"><img src="${pic(w.img)}" alt="${esc(w.en)}" loading="lazy"></div>`:`<div class="pic txt" lang="es" aria-hidden="true">${esc(w.es)}</div>`}
           <div class="word-row">
             <div><div class="es" lang="es">${esc(w.es)}</div><div class="en">${esc(w.en)}</div></div>
             <button class="speak" data-say="${esc(w.es)}" aria-label="Listen: ${esc(w.es)}">${ICON.spk}</button>
@@ -957,7 +959,7 @@ function quiz(){
     const it=Q[i];
     view.innerHTML = `<div class="panel narrow"><span class="count">Question ${i+1} of ${Q.length}</span>
       <h3 style="margin-top:6px" lang="es">${esc(it.q)}</h3>
-      ${it.listen?`<div class="listen"><button class="speak" id="lis" aria-label="Listen to the sentence">${ICON.spk}</button> Tap to listen</div>`:''}
+      ${it.listen?`<button class="listen" id="lis" aria-label="Listen to the sentence"><span class="speak" aria-hidden="true">${ICON.spk}</span> Tap to listen</button>`:''}
       ${pic(it.img)?`<div class="q-pic"><img src="${pic(it.img)}" alt="Picture for the question"></div>`:''}
       <div class="opts" style="margin-top:12px">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
       <div class="feedback" id="fb" aria-live="polite"></div></div>`;
