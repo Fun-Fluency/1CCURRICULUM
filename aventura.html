@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La aventura de Nick · Fun Fluency 1C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ef4262;--pink-ink:#c41d3d;--pink-soft:#fde9ed;--teal:#00b9be;--teal-ink:#00777b;--teal-soft:#e3f7f7;--yellow:#f8cf19;--yellow-ink:#5a4300;--yellow-soft:#fff7d1;--ink:#1d2b36;--ink-2:#5b6b77;--line:#e6ecef}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#fff;color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 40px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top .back{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-size:28px;font-weight:800;line-height:1;padding-bottom:4px;flex:none}
+.top img{width:46px;height:46px}.top .t{flex:1;min-width:0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-ink)}
+.top h1{font-size:28px;font-weight:800}
+.level{font-size:13px;font-weight:800;background:var(--yellow);color:var(--yellow-ink);padding:4px 12px;border-radius:999px}
+/* map */
+.intro{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.intro p{flex:1;min-width:240px;font-weight:700;color:var(--ink-2);font-size:16px}
+.tot{background:var(--yellow-soft);color:var(--yellow-ink);font-weight:800;border-radius:99px;padding:8px 16px}
+.map{position:relative;border-radius:30px;overflow:hidden;background:#dff6f6}
+.map svg{display:block;width:100%;height:auto}
+.stop{cursor:pointer}
+.stop.locked{cursor:not-allowed}
+.stop:focus{outline:none}.stop:focus-visible .ring{stroke:var(--ink);stroke-width:8}
+#bus{transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+.bounce{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.album{margin-top:18px}
+.album h2{font-size:26px;margin-bottom:10px}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.sticker{border-radius:18px;border:3px dashed var(--line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-weight:800;overflow:hidden;position:relative;background:#fafcfd}
+.sticker.got{border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.15);transform:rotate(-3deg)}
+.sticker.got:nth-child(even){transform:rotate(3deg)}
+.sticker img{width:100%;height:100%;object-fit:cover}
+.sticker span{position:absolute;left:0;right:0;bottom:0;background:rgba(29,43,54,.78);color:#fff;font-size:12px;padding:3px 6px;text-align:center}
+/* quest */
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hearts{font-size:26px;letter-spacing:2px}
+.prog{flex:1;min-width:140px;display:flex;gap:6px}.prog i{flex:1;height:12px;border-radius:99px;background:var(--line)}.prog i.ok{background:var(--teal)}.prog i.bad{background:var(--pink)}.prog i.now{background:var(--yellow)}
+.qcard{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.scene{border-radius:24px;overflow:hidden;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);background:#fff;position:relative}
+.scene img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.scene .tag{position:absolute;left:12px;top:12px;background:var(--yellow);color:var(--yellow-ink);font-weight:800;padding:5px 12px;border-radius:99px;font-size:14px}
+.kind{display:inline-flex;gap:8px;align-items:center;background:var(--teal-soft);color:var(--teal-ink);font-weight:800;padding:6px 14px;border-radius:99px;font-size:15px;margin-bottom:10px}
+.ask{font-family:'Baloo 2';font-weight:800;font-size:clamp(24px,3.2vw,34px);margin-bottom:6px}
+.sub{font-weight:700;color:var(--ink-2);margin-bottom:14px}
+.said{background:var(--yellow-soft);border-radius:18px;padding:14px 16px;font-weight:800;font-size:20px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.spk{width:50px;height:50px;border-radius:50%;background:var(--pink);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:3px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800;font-size:18px;background:#fff;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--teal)}
+.opt img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.opt.ok{border-color:var(--teal);background:var(--teal-soft)}.opt.bad{border-color:var(--pink);background:var(--pink-soft);animation:shake .4s}
+.opts.two{grid-template-columns:1fr 1fr}.opts.two .opt{justify-content:center;font-size:24px;min-height:76px}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fb{min-height:30px;font-weight:800;font-size:18px;margin-top:14px}.fb.ok{color:var(--teal-ink)}.fb.bad{color:var(--pink-ink)}
+.cta.next{display:none;margin-top:12px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-size:18px;margin-top:12px}
+.cta.teal{background:var(--teal);color:#06383a}.cta.line{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.page{font-size:20px;font-weight:700;line-height:1.6}
+.page p{padding:6px 10px;border-radius:12px;cursor:pointer}.page p:hover,.page p.on{background:var(--yellow-soft)}
+.res{max-width:560px;margin:10px auto;text-align:center;border:3px solid var(--line);border-radius:30px;padding:26px}
+.res .stk{width:220px;margin:0 auto 12px;border:6px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.2);border-radius:20px;overflow:hidden;transform:rotate(-4deg);animation:pop .7s}
+.res .stk img{width:100%;display:block}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg);opacity:0}70%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1) rotate(-4deg)}}
+.res h2{font-size:40px;color:var(--pink)}.res .stars{font-size:44px;margin:4px 0;color:#f8b400}.star{opacity:.3}.star.on{opacity:1}
+.gain{display:inline-block;margin:6px 0;background:var(--yellow);color:var(--yellow-ink);font-weight:800;font-size:20px;padding:6px 16px;border-radius:99px}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:50;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:700px){.qcard{grid-template-columns:1fr}.scene img{aspect-ratio:16/9}.top h1{font-size:23px}.opts.two .opt{font-size:20px}}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>
+const IN_UPLOAD2 = new Set(["nick-le-dice-si-gracias", "nick-le-responde-no-mama-no-tengo-pan", "nick-llora-y-llora", "nick-llora-y-llora-otra-vez", "nick-necesita-un-lapiz-en-la-clase-de-arte", "nick-no-esta-feliz-y-llora", "nick-no-llora-en-la-casa", "nick-no-tiene-amigos", "nick-no-tiene-amigos-en-la-clase", "nick-no-tiene-amigos-en-la-escuela", "nick-no-tiene-un-lapiz", "nick-no-tiene-un-lapiz-otra-vez", "nick-regresa-en-la-tarde", "nick-se-sienta-en-la-clase", "nick-se-sienta-solo-en-el-autobus", "nick-se-sienta-solo-en-el-autobus-otra-vez", "nick-se-sienta-y-esta-solo", "nick-tiene-quince-15-anos", "nick-tiene-un-lapiz-y-tiene-una-amiga", "nick-va-a-la-clase-de-arte", "nick-va-a-la-clase-de-arte-historia-y-matematicas", "nick-va-a-la-escuela-en-el-autobus-grande-y-amarillo", "nick-va-a-la-escuela-nueva", "nick-ve-a-monica", "no-hay-pan-en-la-casa", "no-quiere-ir", "no-tengo", "no-tengo-amigos", "no-tiene", "no-tiene-amigos-en-el-autobus-y-no-tiene-amigos-en-la-escuel", "nuevo", "pero-hay-un-problema", "pero-hay-un-problema-en-la-clase", "pero-hay-una-chica-super-bonita-y-simpatica-en-la-escuela", "pero-un-dia-la-mama-y-el-papa-de-nick-le-dicen-vamos-a-una-c", "por-eso", "que-problema", "regresa", "regresa-a-la-casa", "salta-salta", "saluda-a-un-amigo-nuevo", "sandra-le-responde-no-mama-no-tengo-pan", "se-llama", "se-sienta", "sientate-en-el-autobus", "tengo", "tengo-amigos", "tiene-un-esposo-que-se-llama-marco", "tiene-un-lapiz-extra", "un-amigo-de-monica-le-dice-hola-me-llamo-paco-como-te-llamas", "un-dia-nick-va-a-la-clase-de-arte", "va", "y-al-final-nick-tiene-una-amiga-que-se-llama-monica", "y-nick-come-mucho-chocolate", "y-nick-le-dice-mas-o-menos", "yo-tengo-amigos"]);
+const IN_DEC17 = new Set(["el-chico-es-malo-y-grande", "el-chico-malo-se-llama-nacho", "el-chico-malo-se-rie-ja-ja-ja-y-come-el-sandwich-rapido", "hay-un-chico-malo", "nacho-corre-hacia-nick-y-agarra-el-sandwich-de-nick", "nacho-tiene-hambre-y-no-tiene-un-almuerzo", "nacho-tiene-una-idea", "nacho-va-a-la-cafeteria", "nacho-ve-el-sandwich-de-nick", "nick-come-chocolate-porque-no-tiene-un-sandwich", "nick-esta-frustrado", "nick-habla-con-los-amigos-en-la-cafeteria", "nick-le-grita-es-mi-sandwich", "nick-no-come-porque-no-tiene-almuerzo", "nick-no-esta-feliz", "nick-saca-el-sandwich-de-la-mochila", "nick-se-sienta-en-la-cafeteria-con-monica-y-los-amigos-nuevo", "nick-va-a-la-cafeteria-para-comer-el-almuerzo", "nick-ve-el-sandwich-y-piensa-que-delicioso", "pero-hay-un-problema-en-la-escuela"]);
+const IN_DEC18 = new Set(["adios", "adios-a-tus-amigos", "agarra", "agarra-el-sandwich-y-lo-come-rapido", "agarra-un-lapiz", "ahora", "ahora-nick-no-tiene-un-sandwich", "al-final", "aqui", "arte", "atlanta", "busca", "busca-pan-en-la-casa", "busca-un-lapiz", "cafeteria", "camina", "camina-a-la-cafeteria", "camina-a-la-casa-nueva", "camina-a-la-escuela-nueva", "camina-como-una-tortuga", "camina-hacia", "camina-hacia-un-amigo", "carla", "chicago", "come", "come-chocolate", "come-un-sandwich", "como-estas", "como-te-llamas", "con", "corre", "corre-como-nacho", "corre-hacia-la-puerta", "dale-un-lapiz-a-un-amigo", "dibuja-en-la-clase-de-arte", "dice", "dos-lapices", "dos-problemas", "el-almuerzo", "el-chico-se-llama-nacho", "el-chico-se-sienta-solo", "el-chocolate", "el-esposo", "el-gato", "el-hijo", "el-lapiz", "el-lunes", "el-pan", "el-papa", "el-proximo-dia-nick-va-a-la-cafeteria-para-comer", "el-sandwich", "es-bonita-y-popular", "es-bonita-y-simpatica", "es-muy-popular", "es-nuevo-en-la-escuela", "es-un-chico-malo", "es-un-chico-nuevo-en-la-escuela", "es-una-chica-bonita-y-simpatica", "esta-feliz", "esta-frustrado", "esta-frustrado-porque-no-tiene-su-sandwich", "esta-nervioso", "esta-nervioso-porque-no-tiene-muchos-amigos-en-la-escuela", "estoy-feliz", "fluffy", "frustrado", "gracias", "gracias-mama", "grande", "grita", "grita-es-mi-sandwich", "grita-tienes-pan", "habla", "habla-con-tu-familia", "habla-con-un-amigo", "habla-con-un-amigo-nuevo", "hablan", "hambre", "hay-un-chico-que-vive-en-chicago", "hay-un-chico-super-grande-y-malo-en-la-cafeteria", "hay-una-chica-super-bonita-en-la-clase-que-se-llama-monica", "hola-como-te-llamas", "invita", "invita-a-un-amigo-a-tu-mesa", "invita-a-un-chico-a-la-mesa", "la-cafeteria", "la-casa", "la-chica-le-da-un-lapiz", "la-clase-de-arte", "la-clase-de-historia", "la-clase-de-matematicas", "la-esposa", "la-familia", "la-familia-de-nick-se-muda-a-atlanta", "la-hija", "la-mama", "la-mesa", "la-mochila", "la-profesora", "lapiz", "le-da", "le-da-un-lapiz-a-un-chico-en-la-clase-de-arte", "le-dice", "le-responde", "llora-otra-vez", "llora-porque-no-tiene-amigos-en-la-escuela", "los-amigos", "los-dos", "los-dos-hablan-y-son-amigos", "malo", "marco", "mas-o-menos", "me-llamo", "me-llamo-monica", "me-llamo-y-tu-nombre", "mi-sandwich", "miau", "miau-si-tengo-mucho-pan", "mira-a-un-amigo", "mochila", "monica", "monica-camina-hacia-nick-y-habla-con-nick", "monica-invita-a-nick-a-su-mesa", "monica-le-da-el-lapiz-extra", "monica-le-dice-nick-sientate-aqui", "monica-tiene-un-lapiz-extra", "monica-ve-que-nick-no-tiene-lapiz", "monica-ve-que-nick-se-sienta-solo", "mucho", "mucho-gusto", "muestra-dos-lapices", "muestra-quince-con-los-dedos", "nacho", "nacho-corre-hacia-nick-y-agarra-el-sandwich", "nacho-no-tiene-almuerzo", "necesita-un-lapiz-en-la-clase-de-arte", "necesitas", "necesitas-un-lapiz", "nervioso", "nick", "nick-come-chocolate", "nick-dice-adios-a-sus-amigos", "nick-esta-super-feliz-porque-tiene-un-lapiz-y-una-amiga", "nick-habla-con-los-amigos-tambien", "nick-necesita-un-lapiz", "nick-no-esta-feliz-en-la-escuela-nueva", "nick-no-esta-feliz-porque-tiene-muchos-amigos-en-chicago", "nick-no-llora", "nick-no-tiene-amigos-y-necesita-amigos", "nick-sientate-aqui", "nick-tiene-un-papa-que-se-llama-marco-una-mama-que-se-llama-", "nick-tienes-pan", "nick-va-a-la-mesa-de-monica-y-se-sienta-con-los-amigos-de-mo", "nick-va-a-una-escuela-nueva", "no-llora", "no-llores", "no-mama-no-tengo-pan", "no-puede", "no-se-sienta-con-amigos-se-sienta-solo", "nos-vamos-a-mudar", "otra-vez", "paco", "pan", "para-comer", "pero", "pero-hay-otro-problema-en-la-cafeteria", "pero-un-dia-su-mama-y-papa-le-dicen-nos-vamos-a-mudar", "piensa", "piensa-en-una-idea", "popular", "porque", "prepara", "prepara-comida", "prepara-un-sandwich", "que-delicioso", "quince", "quince-anos", "rapido", "riete-ja-ja-ja", "saca", "saca-un-sandwich-de-la-mochila", "salta-otra-vez", "saluda-a-monica", "saluda-a-paco", "sandra", "se-muda", "se-rie", "se-rie-porque-es-malo", "se-sienta-solo-en-la-cafeteria-y-come-un-sandwich", "si", "si-gracias", "sientate", "sientate-aqui", "sientate-con-tus-amigos", "sientate-en-la-clase", "simpatica", "solo", "son-amigos", "su-mesa", "super-bonita", "sus-amigos", "tambien", "tambien-tiene-un-gato-que-se-llama-fluffy-una-tortuga-y-un-p", "tiene", "tiene-hambre", "tiene-muchos-amigos-en-la-cafeteria", "tiene-un-amigo-nuevo", "tiene-una-casa-nueva", "un-chico-malo", "un-dia", "un-lapiz", "un-lapiz-extra", "un-perro", "un-perro-grande", "un-problema", "una-amiga", "una-casa-nueva", "una-hermana", "una-idea", "una-tortuga", "vamos-a", "ve", "ve-a-nick", "vive"]);
+const IN_JUEGOS = new Set(["hay-una-chica", "el-chico-se-llama-bob", "el-chico-va-al-restaurante", "el-chico-tiene-amigos", "el-chico-llora-en-la-escuela", "el-chico-llora-en-la-casa", "nick-no-quiere-ir-a-la-casa", "nick-no-quiere-ir-a-la-escuela", "el-chico-va-a-la-escuela-en-un-carro", "nick-va-a-la-escuela-en-autobus", "el-chico-va-a-la-clase-de-arte", "nick-tiene-tres-3-problemas", "nick-tiene-dos-2-lapices", "el-chico-llora-porque-no-tiene-amigos-y-no-tiene-un-lapiz", "la-mama-de-nick-le-da-fruta", "nick-come-pizza-en-la-casa", "nick-come-chocolate-en-la-casa", "nick-no-tiene-un-lapiz-en-la-clase", "nick-necesita-un-lapiz-para-la-clase-de-arte", "hay-una-chica-bonita-en-la-clase-de-ciencias", "la-chica-es-fea", "la-chica-no-tiene-un-lapiz-extra", "la-chica-si-tiene-un-lapiz-extra", "la-chica-le-da-una-hamburguesa-a-nick", "nick-esta-feliz-porque-tiene-un-lapiz", "nick-vive-en-una-casa-nueva", "nick-tiene-muchos-amigos-en-la-escuela", "nick-tiene-muchos-lapices", "monica-es-una-chica-bonita", "monica-es-fea", "monica-le-da-chocolate-a-nick", "monica-le-da-un-lapiz-a-nick", "al-final-nick-tiene-una-amiga", "el-esposo-se-llama-nick", "la-familia-tiene-un-gato-que-se-llama-fluffy", "la-familia-tiene-un-perro-pequeno", "el-lunes-la-mama-prepara-pizza", "nick-tiene-mucho-pan", "sandra-no-tiene-pan", "fluffy-le-da-pan-a-la-mama", "la-mama-esta-frustrada-al-final", "nick-va-a-la-escuela-en-el-autobus", "nick-va-a-la-clase-de-historia", "nick-esta-nervioso-en-la-cafeteria", "nick-come-pizza", "monica-no-es-popular", "el-amigo-de-monica-se-llama-paco", "nick-esta-triste-al-final", "nacho-es-un-chico-bueno", "nacho-es-un-chico-grande", "nacho-es-un-chico-malo", "nacho-agarra-el-sandwich-de-paco", "nacho-ve-el-chocolate-de-nick", "nacho-agarra-el-sandwich-de-nick", "nick-se-rie", "nacho-se-rie", "nick-vive-en-chicago-al-principio", "nick-tiene-una-hermana-que-se-llama-monica", "la-familia-tiene-un-gato-una-tortuga-y-un-perro", "nick-esta-feliz-porque-se-muda", "la-familia-se-muda-a-atlanta", "nick-llora-en-la-clase-de-arte", "nacho-le-da-un-sandwich-a-nick", "al-final-nick-come-chocolate", "es-amarillo", "va-a", "el-carro-es-rapido", "la-manzana-es-fea", "es-grande", "el-perro", "come-fruta", "el-chico-llora", "tengo-papel"]);
+
+function clipDirs(n){ const d = IN_JUEGOS.has(n) ? 'audio/' : IN_DEC18.has(n) ? '' : IN_DEC17.has(n) ? '1C GitHub upload - Dec 17/' : IN_UPLOAD2.has(n) ? 'Upload 2/' : ''; return d ? [d, ''] : ['']; }
+
+</script>
+<script>
+/* ===== La aventura de Nick: a story map game for Fun Fluency 1C ===== */
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null? d : JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const rnd = a => a[Math.random()*a.length|0];
+const C = window.CONTENT_DEMO || store.get('ff1c-content', null);
+const IDS = C ? C.unidades.flatMap(u=>u.lecciones) : [];
+const pic = k => k==='story' ? 'story.jpg' : 'Upload 1/' + k + '.jpg';
+const LOGO = 'logo.png';
+
+/* ---- audio: the same recordings the lessons use, device voice if one is missing ---- */
+const clipName = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+let voice=null, cur=null;
+function pickVoice(){ const v=speechSynthesis.getVoices(); voice=v.find(x=>/es[-_](MX|US)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null; }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function tts(t, done){ if(!('speechSynthesis' in window)){ done&&done(); return; } const u=new SpeechSynthesisUtterance(t); u.lang='es-MX'; if(voice) u.voice=voice; u.rate=.9; u.onend=()=>done&&done(); u.onerror=()=>done&&done(); speechSynthesis.speak(u); }
+function stop(){ try{ cur&&cur.pause(); }catch(e){} cur=null; try{ speechSynthesis.cancel(); }catch(e){} }
+function say(t, done){
+  stop(); const n=clipName(t); const dirs=clipDirs(n); let k=0;
+  const tryNext=()=>{ if(k>=dirs.length){ tts(t, done); return; } const a=new Audio(encodeURI(dirs[k++]+n+'.mp3')); cur=a; let failed=false;
+    const f=()=>{ if(failed||cur!==a) return; failed=true; tryNext(); }; a.onended=()=>done&&done(); a.onerror=f; const p=a.play(); if(p&&p.catch) p.catch(f); };
+  tryNext();
+}
+let actx=null;
+function beep(ok){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime;
+  o.type=ok?'triangle':'square'; o.frequency.setValueAtTime(ok?660:200,t); if(ok) o.frequency.setValueAtTime(990,t+.09);
+  g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.28); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+.3); }catch(e){} }
+function confetti(){ const cs=['#ef4262','#00b9be','#f8cf19']; for(let i=0;i<80;i++){ const d=document.createElement('i'); d.className='confetti';
+  d.style.left=Math.random()*100+'vw'; d.style.background=cs[i%3]; d.style.animationDuration=(1.8+Math.random()*1.6)+'s'; d.style.animationDelay=Math.random()*.5+'s';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),4200); } }
+let timers=[]; const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function clean(){ timers.forEach(clearTimeout); timers=[]; stop(); document.querySelectorAll('.confetti').forEach(c=>c.remove()); }
+
+function topbar(eyebrow, title){
+  return `<div class="top"><button class="back" id="back" aria-label="Back">‹</button><img src="${LOGO}" alt="Fun Fluency">
+    <div class="t"><div class="eyebrow">${eyebrow}</div><h1>${esc(title)}</h1></div><span class="level">1C</span></div>`;
+}
+const stars = n => [1,2,3].map(i=>`<span class="star ${i<=n?'on':''}">★</span>`).join('');
+const prog = () => store.get('ff1c-aventura', {});
+const unlocked = i => window.DEMO || i===0 || (prog()[IDS[i-1]]||0) > 0;
+
+/* ---- the map ---- */
+function layout(){
+  const wide = app.clientWidth >= 640;
+  if(wide) return {vb:'0 0 1000 640', pts:[[120,200],[340,160],[570,205],[820,165],[860,440],[630,490],[390,450],[150,500]], r:52, wide};
+  return {vb:'0 0 400 1220', pts:[[110,160],[290,290],[110,420],[290,550],[110,720],[290,850],[110,980],[290,1110]], r:56, wide};
+}
+function road(pts){ let d=`M${pts[0][0]},${pts[0][1]}`; for(let i=1;i<pts.length;i++){ const [x0,y0]=pts[i-1],[x1,y1]=pts[i]; const mx=(x0+x1)/2; d+=` C${mx},${y0} ${mx},${y1} ${x1},${y1}`; } return d; }
+const BUS = `<g id="busart"><rect x="-38" y="-26" width="76" height="40" rx="9" fill="#f8cf19" stroke="#1d2b36" stroke-width="4"/>
+  <rect x="-30" y="-19" width="16" height="13" rx="3" fill="#bfeff0" stroke="#1d2b36" stroke-width="2.5"/><rect x="-10" y="-19" width="16" height="13" rx="3" fill="#bfeff0" stroke="#1d2b36" stroke-width="2.5"/>
+  <rect x="10" y="-19" width="20" height="13" rx="3" fill="#bfeff0" stroke="#1d2b36" stroke-width="2.5"/><rect x="-38" y="1" width="76" height="5" fill="#ef4262"/>
+  <circle cx="-22" cy="15" r="8" fill="#1d2b36"/><circle cx="22" cy="15" r="8" fill="#1d2b36"/><circle cx="-22" cy="15" r="3" fill="#fff"/><circle cx="22" cy="15" r="3" fill="#fff"/></g>`;
+
+function map(moveFrom){
+  clean();
+  if(!C){ app.innerHTML = `<div style="max-width:520px;margin:60px auto;text-align:center"><img src="${LOGO}" style="width:120px"><h1 style="font-size:34px;margin:14px 0 8px">Sign in first</h1>
+    <p style="font-weight:700;color:var(--ink-2)">Open the 1C app and sign in with your email and code, then come back for the adventure.</p><a class="cta" href="./" style="text-decoration:none">Go to the 1C app</a></div>`; return; }
+  const P=prog(), L=layout(); const total=IDS.reduce((a,id)=>a+(P[id]||0),0);
+  let at = IDS.findIndex((id,i)=>!(P[id]>0)); if(at<0) at=IDS.length-1;
+  const busAt = moveFrom!=null ? moveFrom : at;
+  const [bx,by]=L.pts[busAt];
+  app.innerHTML = topbar('Spanish 1C · Story game','La aventura de Nick') + `
+  <div class="intro"><p>Ride the bus through Nick's story! At every stop, finish a mission to win a sticker and stars. Lose all 3 hearts and you try again.</p>
+    <span class="tot">⭐ ${total} / ${IDS.length*3} stars</span></div>
+  <div class="map"><svg viewBox="${L.vb}" role="img" aria-label="Story map">
+    <defs>${IDS.map((id,i)=>`<clipPath id="cp${i}"><circle cx="${L.pts[i][0]}" cy="${L.pts[i][1]}" r="${L.r-6}"/></clipPath>`).join('')}</defs>
+    ${L.wide?`<rect x="0" y="0" width="1000" height="320" fill="#fff7d1"/><rect x="0" y="320" width="1000" height="320" fill="#e3f7f7"/>
+      <text x="970" y="44" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="24" fill="#5a4300">Unidad 1 · Nick, el chico nuevo</text>
+      <text x="30" y="620" font-family="Baloo 2" font-weight="800" font-size="24" fill="#00777b">Unidad 2 · La familia y la cafetería</text>`
+     :`<rect x="0" y="0" width="400" height="630" fill="#fff7d1"/><rect x="0" y="630" width="400" height="590" fill="#e3f7f7"/>
+      <text x="300" y="44" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#5a4300">Unidad 1</text>
+      <text x="300" y="670" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#00777b">Unidad 2</text>`}
+    <path d="${road(L.pts)}" fill="none" stroke="#5b6b77" stroke-width="34" stroke-linecap="round"/>
+    <path d="${road(L.pts)}" fill="none" stroke="#f8cf19" stroke-width="4" stroke-dasharray="16 14" stroke-linecap="round"/>
+    ${IDS.map((id,i)=>{ const s=C.semanas[id], [x,y]=L.pts[i], st=P[id]||0, lock=!unlocked(i), now=i===at;
+      const ring = lock?'#c9d3d8': st? '#00b9be' : '#ef4262';
+      return `<g class="stop ${lock?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="Lesson ${s.num} ${esc(s.titulo)}${lock?' (locked)':''}">
+        <circle cx="${x}" cy="${y}" r="${L.r+4}" fill="#fff"/>
+        <image href="${pic(s.imagen)}" x="${x-L.r}" y="${y-L.r}" width="${L.r*2}" height="${L.r*2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp${i})" ${lock?'opacity=".35"':''}/>
+        <circle class="ring" cx="${x}" cy="${y}" r="${L.r-3}" fill="none" stroke="${ring}" stroke-width="7"/>
+        ${lock?`<text x="${x}" y="${y+12}" text-anchor="middle" font-size="34">🔒</text>`:''}
+        <rect x="${x-62}" y="${y+L.r+6}" width="124" height="${st?52:34}" rx="12" fill="#fff" stroke="${ring}" stroke-width="3"/>
+        <text x="${x}" y="${y+L.r+29}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="19" fill="#1d2b36">${s.num}${now&&!lock?' · ¡Aquí!':''}</text>
+        ${st?`<text x="${x}" y="${y+L.r+51}" text-anchor="middle" font-size="18" fill="#f8b400">${'★'.repeat(st)}<tspan fill="#d6dde1">${'★'.repeat(3-st)}</tspan></text>`:''}
+      </g>`; }).join('')}
+    <g id="bus" style="transform:translate(${bx}px,${by-L.r-34}px)"><g class="bounce">${BUS}</g></g>
+  </svg></div>
+  <div class="album"><h2>Mi álbum de la historia</h2><div class="stickers">${IDS.map(id=>{ const s=C.semanas[id]; return (P[id]||0)>0
+      ? `<div class="sticker got"><img src="${pic(s.imagen)}" alt=""><span>${s.num} ${esc(s.titulo)}</span></div>` : `<div class="sticker">${s.num}</div>`; }).join('')}</div></div>`;
+  $('#back').onclick=()=>{ if(window.BACK_URL) location.href=window.BACK_URL; else if(history.length>1) history.back(); else location.href='./'; };
+  app.querySelectorAll('.stop').forEach(g=>{ const go=()=>{ const i=+g.dataset.i; if(!unlocked(i)){ beep(false); return; } story(i); };
+    g.onclick=go; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }; });
+  if(moveFrom!=null && moveFrom!==at){ const [nx,ny]=L.pts[at]; later(()=>{ $('#bus').style.transform=`translate(${nx}px,${ny-L.r-34}px)`; }, 400); }
+}
+let lastW=0; window.addEventListener('resize',()=>{ const w=app.clientWidth; if(Math.abs(w-lastW)>80 && document.getElementById('bus')){ lastW=w; map(); } });
+
+/* ---- story time before the mission ---- */
+function story(i){
+  clean(); const id=IDS[i], s=C.semanas[id]; let pg=0;
+  const draw=()=>{
+    app.innerHTML = topbar(`Stop ${i+1} · Lesson ${s.num}`, s.titulo) + `<div class="qcard">
+      <div class="scene"><img src="${pic((s.fotos&&s.fotos[pg])||s.imagen)}" alt=""><span class="tag">Story time</span></div>
+      <div><div class="kind">📖 Page ${pg+1} of ${s.historia.length}</div>
+        <div class="page">${s.historia[pg].map((t,k)=>`<p data-k="${k}">${esc(t)}</p>`).join('')}</div>
+        <button class="cta teal" id="all">🔊 Listen to this page</button>
+        <div style="display:flex;gap:10px">${pg>0?'<button class="cta line" id="prev">‹ Back</button>':''}
+        ${pg<s.historia.length-1?'<button class="cta line" id="nx">Next page ›</button>':''}</div>
+        <button class="cta" id="go">Start the mission ›</button></div></div>`;
+    $('#back').onclick=()=>map();
+    app.querySelectorAll('.page p').forEach(p=>p.onclick=()=>{ app.querySelectorAll('.page p').forEach(x=>x.classList.remove('on')); p.classList.add('on'); say(p.textContent); });
+    $('#all').onclick=()=>{ const ps=[...app.querySelectorAll('.page p')]; let k=0; const step=()=>{ ps.forEach(x=>x.classList.remove('on')); if(k>=ps.length) return; ps[k].classList.add('on'); say(ps[k].textContent, ()=>{ k++; later(step,250); }); }; step(); };
+    $('#prev')&&($('#prev').onclick=()=>{ stop(); pg--; draw(); }); $('#nx')&&($('#nx').onclick=()=>{ stop(); pg++; draw(); });
+    $('#go').onclick=()=>quest(i);
+  };
+  draw();
+}
+
+/* ---- build a mission from the lesson ---- */
+function makeQuest(s){
+  const flat=s.historia.flat(), short=flat.filter(t=>t.length<95);
+  const others=(x,list,n)=>shuffle(list.filter(y=>y!==x)).slice(0,n);
+  const Q=[];
+  const escucha=()=>{ const t=rnd(short.length>=3?short:flat); return {kind:'🎧 Escucha', ask:'Listen. Which sentence did you hear?', audio:t, opts:shuffle([t,...others(t,short.length>=3?short:flat,2)]), a:t}; };
+  const completa=()=>{ const f=rnd(s.completar.frases); return {kind:'🧩 Completa', ask:'Complete the sentence.', said:f.t.replace('___','_____'), opts:shuffle([f.a,...others(f.a,s.completar.banco,2)]), a:f.a, full:f.t.replace('___',f.a)}; };
+  const despues=()=>{ const k=Math.random()*(flat.length-1)|0; const t=flat[k], n=flat[k+1]; return {kind:'⏭ ¿Qué pasa después?', ask:'What happens next in the story?', said:t, sayIt:t, opts:shuffle([n,...others(n,flat.filter(x=>x!==t),2)]), a:n}; };
+  const cf=()=>{ const [t,v]=rnd(s.ciertoFalso); return {kind:'✅ ¿Cierto o falso?', ask:'Is it true or false?', said:t, sayIt:t, opts:['Cierto','Falso'], a:v?'Cierto':'Falso', two:true}; };
+  const quien=()=>{ const c=s.clasificar, t=rnd(c.tarjetas); const g=c.grupos.find(x=>x.id===t.g);
+    return {kind:'👤 '+c.titulo, ask:c.lead, said:t.t, sayIt:t.t, opts:c.grupos.map(x=>x.es), imgs:Object.fromEntries(c.grupos.map(x=>[x.es,x.img])), a:g.es}; };
+  Q.push(escucha(), completa(), despues(), cf(), quien(), Math.random()<.5?escucha():completa());
+  // no repeated prompts
+  return Q;
+}
+
+function quest(i){
+  clean(); const id=IDS[i], s=C.semanas[id]; const Q=makeQuest(s); let n=0, hearts=3, right=0; const marks=[];
+  function draw(){
+    const q=Q[n]; window.__q=q;
+    app.innerHTML = topbar(`Stop ${i+1} · Mission`, s.titulo) + `
+      <div class="qhead"><span class="hearts" aria-label="${hearts} hearts">${'❤️'.repeat(hearts)}${'🤍'.repeat(3-hearts)}</span>
+        <div class="prog">${Q.map((_,k)=>`<i class="${marks[k]||(k===n?'now':'')}"></i>`).join('')}</div></div>
+      <div class="qcard"><div class="scene"><img src="${pic(s.imagen)}" alt=""><span class="tag">${n+1} of ${Q.length}</span></div>
+      <div><div class="kind">${esc(q.kind)}</div><div class="ask">${esc(q.ask)}</div>
+        ${q.audio?`<button class="said" id="hear" style="width:100%;text-align:left"><span class="spk">🔊</span><span>Tap to hear it again</span></button>`
+          : `<button class="said" id="hear" style="width:100%;text-align:left"><span class="spk">🔊</span><span>${esc(q.said)}</span></button>`}
+        <div class="opts ${q.two?'two':''}">${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${q.imgs&&q.imgs[o]?`<img src="${pic(q.imgs[o])}" alt="">`:''}<span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="fb" id="fb"></div><button class="cta next" id="nx">${n<Q.length-1?'Next ›':'See my sticker ›'}</button></div></div>`;
+    $('#back').onclick=()=>map();
+    const hearIt=()=>say(q.audio||q.sayIt||q.said.replace('_____','')); $('#hear').onclick=hearIt; if(q.audio||q.sayIt) later(hearIt,300);
+    let done=false;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(done) return; done=true; const ok=b.dataset.o===q.a;
+      app.querySelectorAll('.opt').forEach(x=>{ if(x.dataset.o===q.a) x.classList.add('ok'); }); if(!ok) b.classList.add('bad');
+      marks[n]=ok?'ok':'bad'; if(ok) right++; else hearts--; beep(ok);
+      const fb=$('#fb'); fb.className='fb '+(ok?'ok':'bad');
+      fb.textContent = ok ? rnd(['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Así se hace!']) + (q.full?` ${q.full}`:'') : `¡Casi! The answer is “${q.a}”.`;
+      if(q.full) say(q.full); else if(q.audio && ok) {} 
+      app.querySelector('.qhead .hearts').innerHTML='❤️'.repeat(Math.max(0,hearts))+'🤍'.repeat(3-Math.max(0,hearts));
+      const nx=$('#nx'); nx.style.display='flex';
+      if(hearts<=0){ nx.textContent='Try the mission again'; nx.onclick=()=>fail(i); }
+      else nx.onclick=()=>{ n++; if(n>=Q.length) win(i, hearts, right); else draw(); };
+    });
+  }
+  draw();
+}
+function fail(i){ clean(); const s=C.semanas[IDS[i]];
+  app.innerHTML = topbar(`Stop ${i+1}`, s.titulo) + `<div class="res"><h2>¡Casi!</h2><p style="font-weight:700;color:var(--ink-2);font-size:18px;margin:8px 0">You ran out of hearts. Read the story again and try the mission once more. ¡Tú puedes!</p>
+    <button class="cta" id="re">Try again</button><button class="cta teal" id="st">Read the story</button><button class="cta line" id="mp">Back to the map</button></div>`;
+  $('#back').onclick=()=>map(); $('#re').onclick=()=>quest(i); $('#st').onclick=()=>story(i); $('#mp').onclick=()=>map();
+}
+function win(i, hearts, right){
+  clean(); const id=IDS[i], s=C.semanas[id]; const st=Math.max(1,hearts); const P=prog(); const before=P[id]||0; const first=!before;
+  if(st>before){ P[id]=st; store.set('ff1c-aventura',P); }
+  const pts=right*25+hearts*20; store.set('ff1c-games-fp', store.get('ff1c-games-fp',0)+pts);
+  app.innerHTML = topbar(`Stop ${i+1} · Mission complete`, s.titulo) + `<div class="res">
+    <div class="stk"><img src="${pic(s.imagen)}" alt=""></div>
+    <h2>${first?'¡Nuevo sticker!':'¡Misión cumplida!'}</h2><div class="stars">${stars(st)}</div>
+    <div class="gain">+${pts} Fluency Points</div>
+    <p style="font-weight:700;color:var(--ink-2);font-size:18px;margin:6px 0">${right} of 6 right${st<3?' · Play again for 3 stars!':' · ¡Perfecto!'}</p>
+    <button class="cta" id="mp">${i<IDS.length-1?'Drive to the next stop 🚌':'Back to the map'}</button><button class="cta line" id="re">Play this stop again</button></div>`;
+  confetti(); $('#back').onclick=()=>map(); $('#re').onclick=()=>quest(i); $('#mp').onclick=()=>map(i);
+}
+map();
+lastW=app.clientWidth;
+}
+</script>
+</body></html>
